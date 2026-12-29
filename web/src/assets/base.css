@@ -1,0 +1,526 @@
+/* 设计数值都在这里：颜色用变量；圆角 20（面板）/14（内块）/12（输入框）/999（按钮）；间距 8/12/16/20/24；字号 12/13/14/16/28。 */
+:root {
+  color-scheme: light;
+  --bg: #f1f2ee;
+  --surface: #fbfcfa;
+  --raised: #f3f5f0;
+  --line: rgb(22 24 22 / 10%);
+  --line-strong: rgb(22 24 22 / 18%);
+  --text: #1b1e1b;
+  --muted: #5e665e;
+  --accent: #127335;
+  --accent-soft: #e4f3e1;
+  --accent-line: rgb(18 115 53 / 32%);
+  --button: #2fae23;
+  --on-button: #0f130f;
+  --soft-button: rgb(18 22 18 / 6%);
+  /* 选中项 */
+  --on: #161816;
+  --on-text: #f5f7f4;
+  --on-line: #161816;
+  --danger: #b3312b;
+  --warn: #8a5a00;
+  --hero: linear-gradient(160deg, #fbfcfa 0%, #f3f5ef 60%, #e4efe1 100%);
+  --shadow: 0 8px 24px rgb(22 24 22 / 5%);
+  --page-x: 30px;
+  font: 14px/1.5 Inter, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #090a09;
+  --surface: #111311;
+  --raised: #181b18;
+  --line: rgb(238 241 236 / 9%);
+  --line-strong: rgb(238 241 236 / 17%);
+  --text: #f8faf7;
+  --muted: #abb5a9;
+  --accent: #42c450;
+  --accent-soft: rgb(45 168 34 / 14%);
+  --accent-line: rgb(66 196 80 / 36%);
+  --button: #2da822;
+  --on-button: #0f130f;
+  --soft-button: rgb(255 255 255 / 10%);
+  --on: #232823;
+  --on-text: #f8faf7;
+  --on-line: rgb(66 196 80 / 36%);
+  --danger: #f08078;
+  --warn: #e8b13c;
+  --hero: linear-gradient(160deg, #1b221b 0%, #121612 60%, #152517 100%);
+  --shadow: 0 8px 24px rgb(0 0 0 / 30%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+h1 {
+  font-size: 28px;
+  line-height: 1.3;
+}
+
+h2 {
+  font-size: 16px;
+}
+
+small {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+svg {
+  flex: none;
+}
+
+.panel {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.pad {
+  padding: 20px 22px;
+}
+
+.hero {
+  background: var(--hero);
+  border-color: var(--line-strong);
+}
+
+.stack {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  min-width: 0;
+}
+
+.primary,
+.outline-btn,
+.soft-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.primary {
+  background: var(--button);
+  color: var(--on-button);
+}
+
+.outline-btn {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  font-size: 13px;
+}
+
+.soft-btn {
+  background: var(--soft-button);
+  border-color: var(--line-strong);
+}
+
+.primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.outline-btn:hover:not(:disabled),
+.soft-btn:hover:not(:disabled) {
+  border-color: var(--accent-line);
+}
+
+.icon-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+}
+
+.icon-btn:hover {
+  border-color: var(--accent-line);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.error-text {
+  color: var(--danger);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tag::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentcolor;
+}
+
+.tag.bad {
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+  color: var(--danger);
+}
+
+.tag.wait {
+  background: color-mix(in srgb, var(--warn) 16%, transparent);
+  color: var(--warn);
+}
+
+.tag.idle {
+  background: var(--soft-button);
+  color: var(--muted);
+}
+
+.page-head,
+.block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.page-head {
+  min-height: 44px;
+  margin-bottom: 20px;
+}
+
+.block-head {
+  margin-bottom: 16px;
+}
+
+/* 分段切换：页面标签和小开关共用 */
+.segment {
+  display: flex;
+  gap: 2px;
+  max-width: 100%;
+  padding: 3px;
+  overflow-x: auto;
+  background: var(--soft-button);
+  border-radius: 999px;
+  scrollbar-width: none;
+}
+
+.segment > *,
+.chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chip {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.segment > *:hover {
+  color: var(--text);
+}
+
+.segment > .on,
+.segment > [aria-pressed='true'],
+.chip[aria-pressed='true'] {
+  background: var(--on);
+  border-color: var(--on-line);
+  color: var(--on-text);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 用细线隔开的指标格 */
+.cells {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.cells > div {
+  min-width: 0;
+  padding: 10px 14px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.cells dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.cells dd {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-wrap th,
+.table-wrap td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table-wrap th {
+  padding-block: 10px;
+  background: var(--raised);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.table-wrap .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.state-row {
+  padding: 48px 16px;
+  text-align: center;
+}
+
+.field {
+  height: 40px;
+  padding: 0 14px;
+  background: var(--raised);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+}
+
+.field::placeholder {
+  color: var(--muted);
+}
+
+.search {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  max-width: 520px;
+}
+
+.search > svg {
+  position: absolute;
+  left: 14px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.search .field {
+  width: 100%;
+  padding-left: 40px;
+  border-radius: 999px;
+}
+
+/* 窄屏表格：每行变成一块，表头文字移到各格上方（取 data-label） */
+@media (max-width: 700px) {
+  .table-wrap thead {
+    display: none;
+  }
+
+  .table-wrap table,
+  .table-wrap tbody {
+    display: block;
+  }
+
+  .table-wrap tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .table-wrap tr:first-child {
+    border-top: 1px solid var(--line);
+  }
+
+  .table-wrap td,
+  .table-wrap .num {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .table-wrap td.wide {
+    grid-column: 1 / -1;
+  }
+
+  /* 金额提到右上角，和名称同一行 */
+  .table-wrap td.key {
+    grid-area: 1 / 2;
+    text-align: right;
+  }
+
+  .table-wrap td.key::before {
+    content: none !important;
+  }
+
+  .table-wrap td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 400;
+  }
+}
+
+@media (max-width: 960px) {
+  :root {
+    --page-x: 16px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .pad {
+    padding: 18px 16px;
+  }
+
+  .stack {
+    gap: 16px;
+  }
+
+  .primary,
+  .outline-btn,
+  .soft-btn,
+  .chip,
+  .segment > *,
+  .field {
+    min-height: 44px;
+  }
+
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .link {
+    min-height: 44px;
+  }
+
+  /* 小于 16px 时 iOS 点输入框会自动放大页面 */
+  .field {
+    font-size: 16px;
+  }
+}

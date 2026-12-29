@@ -1,0 +1,22 @@
+# 密钥与本地配置
+.env
+.env.*
+!.env.example
+
+# 构建产物与依赖
+node_modules/
+dist/
+*.tsbuildinfo
+*.test
+*.log
+
+# 对照用的原站截图可能含账户信息，不入库
+docs/reference/*
+!docs/reference/README.md
+
+# 系统与编辑器
+.DS_Store
+._*
+.idea/
+.vscode/
+.orca/

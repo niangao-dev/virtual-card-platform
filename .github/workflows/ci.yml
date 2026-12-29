@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checks
+        run: scripts/test.sh
+      - name: Compose config
+        run: docker compose --env-file .env.example config --quiet
+      - name: Build images
+        run: docker compose --env-file .env.example build

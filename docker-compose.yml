@@ -1,0 +1,71 @@
+name: virtual-card-platform
+
+services:
+  server:
+    build: ./server
+    restart: unless-stopped
+    environment:
+      LISTEN_ADDR: 0.0.0.0:8470
+      DATABASE_URL: postgresql://${VCP_POSTGRES_USER:?}:${VCP_POSTGRES_PASSWORD:?}@postgres:5432/${VCP_POSTGRES_DB:?}?sslmode=disable
+      TZ: Asia/Shanghai
+      ISSUER_API_KEY: ${VCP_ISSUER_API_KEY:-}
+      ISSUER_API_SECRET: ${VCP_ISSUER_API_SECRET:-}
+      CARD_OPEN_FEE: ${VCP_CARD_OPEN_FEE:-}
+      DEPOSIT_XPUB: ${VCP_DEPOSIT_XPUB:-}
+      BSC_RPC_URL: ${VCP_BSC_RPC_URL:-}
+      POLYGON_RPC_URL: ${VCP_POLYGON_RPC_URL:-}
+      DEPOSIT_MIN: ${VCP_DEPOSIT_MIN:-}
+      DEPOSIT_FEE_PERCENT: ${VCP_DEPOSIT_FEE_PERCENT:-}
+      BSC_ADDRESS: ${VCP_BSC_ADDRESS:-}
+      BSC_FIXED_FEE: ${VCP_BSC_FIXED_FEE:-}
+      POLYGON_ADDRESS: ${VCP_POLYGON_ADDRESS:-}
+      POLYGON_FIXED_FEE: ${VCP_POLYGON_FIXED_FEE:-}
+      TRON_ADDRESS: ${VCP_TRON_ADDRESS:-}
+      TRON_API_KEY: ${VCP_TRON_API_KEY:-}
+      TRON_FIXED_FEE: ${VCP_TRON_FIXED_FEE:-}
+      SOLANA_ADDRESS: ${VCP_SOLANA_ADDRESS:-}
+      SOLANA_RPC_URL: ${VCP_SOLANA_RPC_URL:-}
+      SOLANA_FIXED_FEE: ${VCP_SOLANA_FIXED_FEE:-}
+      RISK_ENFORCE: ${VCP_RISK_ENFORCE:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8470/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${VCP_WEB_PORT:-18470}:80"
+    depends_on:
+      server:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres:
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${VCP_POSTGRES_USER:?}
+      POSTGRES_PASSWORD: ${VCP_POSTGRES_PASSWORD:?}
+      POSTGRES_DB: ${VCP_POSTGRES_DB:?}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pg_data:
